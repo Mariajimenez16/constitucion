@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --purple:       #7c5cbf;
+  --purple-light: #ede8f8;
+  --pink:         #e87dac;
+  --pink-light:   #fce8f3;
+  --teal:         #4db8a0;
+  --teal-light:   #e0f5f0;
+  --amber:        #f5a623;
+  --amber-light:  #fef3e2;
+  --coral:        #f07070;
+  --blue:         #5b8dee;
+  --blue-light:   #eaf0fd;
+  --dark:         #2d1b69;
+  --muted:        #7b68a0;
+  --bg:           #f8f5ff;
+  --border:       rgba(124, 92, 191, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--purple-light); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+/* Utilidades globales */
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-brand-purple/10 shadow-card;
+  }
+  .btn-primary {
+    @apply bg-brand-purple text-white rounded-full px-5 py-2 text-sm font-medium
+           hover:bg-opacity-90 transition-all duration-200 cursor-pointer border-none;
+  }
+  .btn-outline {
+    @apply bg-transparent border border-brand-purple/20 text-brand-muted rounded-full
+           px-5 py-2 text-sm font-medium hover:border-brand-purple hover:text-brand-purple
+           transition-all duration-200 cursor-pointer;
+  }
+  .btn-pink {
+    @apply bg-brand-pink text-white rounded-full px-5 py-2 text-sm font-medium
+           hover:opacity-90 transition-all duration-200 cursor-pointer border-none;
+  }
+  .input-field {
+    @apply w-full border-2 border-brand-purple/15 rounded-xl px-4 py-2.5 text-sm
+           font-sans outline-none text-brand-dark transition-colors duration-200
+           focus:border-brand-purple placeholder:text-brand-muted/60;
+  }
+  .badge-graded  { @apply bg-brand-blue-light  text-brand-blue  text-xs px-2.5 py-0.5 rounded-full font-medium; }
+  .badge-pending { @apply bg-brand-amber-light text-amber-700   text-xs px-2.5 py-0.5 rounded-full font-medium; }
+  .badge-done    { @apply bg-brand-teal-light  text-teal-700    text-xs px-2.5 py-0.5 rounded-full font-medium; }
+  .badge-locked  { @apply bg-gray-100           text-gray-400    text-xs px-2.5 py-0.5 rounded-full font-medium; }
+}
